@@ -1,0 +1,44 @@
+# cnn-vs-vit-defect-trt — Python dependencies
+#
+# Stack: CUDA 13 (PyTorch cu130 wheels + TensorRT 11, cu13 build).
+# Install into the conda env with uv; --torch-backend routes only the
+# PyTorch packages to the matching CUDA wheel index:
+#
+#   conda activate cnn-vs-vit-trt
+#   uv pip install -r requirements.txt --torch-backend cu130
+#
+# Exact resolved versions are frozen in requirements.lock.txt.
+
+# --- Core deep learning ---
+torch>=2.14
+torchvision>=0.29
+
+# --- Detectors ---
+ultralytics>=8.4.200        # YOLO26
+rfdetr>=1.13                # RF-DETR (DINOv2 backbone)
+
+# --- Compression: pruning + quantization ---
+torch-pruning>=1.6          # structured channel / head pruning
+nvidia-modelopt[onnx]>=0.49  # INT8 PTQ / QAT (PyTorch support is built in)
+
+# --- Export + deployment ---
+onnx>=1.21                  # nvidia-modelopt[onnx] 0.49 pins onnx 1.21.x
+onnxslim>=0.1.100           # ONNX graph simplification
+onnxruntime>=1.32           # CPU runtime for PyTorch <-> ONNX parity checks
+tensorrt-cu13>=11.5         # TensorRT Python API (engine build, INT8 calibration)
+polygraphy>=0.53            # TensorRT / ONNX debugging and accuracy comparison
+
+# --- Data, eval, visualisation ---
+numpy
+opencv-python
+pycocotools                 # COCO-style mAP
+matplotlib
+pandas
+tqdm
+pyyaml
+tensorboard
+
+# --- Dev ---
+ipykernel
+pytest
+ruff
