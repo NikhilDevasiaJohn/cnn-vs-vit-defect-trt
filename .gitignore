@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Datasets and training outputs
+data/
+runs/
+wandb/
+
+# Model files (large; share via GitHub Releases or links instead)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.trt
+*.cache
+*.calib
+
+# C++ / CUDA build
+build/
+cmake-build-*/
+*.o
+*.so
+*.a
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
